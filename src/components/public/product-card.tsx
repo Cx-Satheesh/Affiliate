@@ -78,8 +78,9 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <Card className="group overflow-hidden rounded-xl border border-cyan-900/35 bg-[#081d29] hover:shadow-xl hover:shadow-cyan-950/20 transition-all duration-300 flex flex-col h-full">
-      <Link href={`/products/${product.slug}`} className="block relative aspect-[4/3] bg-[#0a2231] overflow-hidden flex-shrink-0">
+    <Card className="group overflow-hidden rounded-2xl border border-cyan-900/35 bg-[#081d29] shadow-[0_10px_30px_-20px_rgba(8,145,178,0.6)] hover:shadow-[0_18px_45px_-22px_rgba(14,116,144,0.75)] transition-all duration-300 flex flex-col h-full py-0 gap-0">
+      <Link href={`/products/${product.slug}`} className="block relative aspect-[4/3] bg-gradient-to-b from-[#0a2b3b] to-[#082433] overflow-hidden flex-shrink-0">
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top,rgba(45,212,191,0.12),transparent_55%)]" />
         {/* Badges */}
         <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
           {product.isFeatured && (
@@ -124,26 +125,26 @@ export function ProductCard({ product }: ProductCardProps) {
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="h-20 w-20 rounded-2xl bg-white/70 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-500 dark:text-zinc-300 text-xl font-semibold">
+            <div className="h-20 w-20 rounded-2xl bg-zinc-100/90 border border-zinc-200 flex items-center justify-center text-zinc-500 text-xl font-semibold">
               {(product.brand?.name || product.name).charAt(0).toUpperCase()}
             </div>
           </div>
         )}
       </Link>
 
-      <CardContent className="p-4 flex-1 flex flex-col">
-        <div className="space-y-2 min-h-[104px]">
+      <CardContent className="p-5 flex-1 flex flex-col">
+        <div className="space-y-2.5 min-h-[108px]">
           {/* Brand & Category */}
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-cyan-300">
               {product.brand?.name || "Brand"}
             </span>
-            <span className="text-xs text-zinc-400 dark:text-zinc-500">{product.category.name}</span>
+            <span className="text-xs text-zinc-400">{product.category.name}</span>
           </div>
 
           {/* Title */}
-          <Link href={`/products/${product.slug}`} className="block group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-            <h3 className="text-sm font-semibold leading-snug text-zinc-100 line-clamp-2 min-h-[44px]">
+          <Link href={`/products/${product.slug}`} className="block transition-colors">
+            <h3 className="text-lg font-semibold leading-snug text-zinc-100 line-clamp-2 min-h-[44px] group-hover:text-cyan-200 transition-colors">
               {product.name}
             </h3>
           </Link>
@@ -151,43 +152,45 @@ export function ProductCard({ product }: ProductCardProps) {
           {/* Ratings */}
           <div className="flex items-center gap-1">
             <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-            <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            <span className="text-xs font-semibold text-zinc-300">
               {product.avgRating ? product.avgRating.toFixed(1) : "4.5"}
             </span>
-            <span className="text-[10px] text-zinc-400 dark:text-zinc-500">(120)</span>
+            <span className="text-[10px] text-zinc-500">(120)</span>
           </div>
         </div>
 
         {/* Price and Outbound Source list */}
-        <div className="mt-auto pt-4 border-t border-zinc-100 dark:border-zinc-900 space-y-3">
+        <div className="mt-auto pt-4 border-t border-cyan-900/35 space-y-3">
           <div className="flex items-baseline gap-2">
-            <span className="text-lg font-bold text-zinc-100">
+            <span className="text-[2rem] font-bold text-zinc-100 tracking-tight">
               ₹{displayPrice.toLocaleString("en-IN")}
             </span>
             {originalPrice > displayPrice && (
-              <span className="text-xs text-zinc-400 dark:text-zinc-500 line-through">
+              <span className="text-xs text-zinc-500 line-through">
                 ₹{originalPrice.toLocaleString("en-IN")}
               </span>
             )}
           </div>
 
           {/* Store count & logos */}
-          <div className="flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500">
-            <span>Available at {product.affiliateLinks.length} stores</span>
+          <div className="flex items-center justify-between text-xs text-zinc-400">
+            <span>
+              Available at {product.affiliateLinks.length} {product.affiliateLinks.length === 1 ? "store" : "stores"}
+            </span>
             <div className="flex -space-x-1.5 overflow-hidden">
               {product.affiliateLinks.slice(0, 3).map((link) => (
                 <div
                   key={link.id}
-                  className="inline-block h-5 w-5 rounded-full ring-2 ring-white dark:ring-zinc-950 bg-zinc-100 dark:bg-zinc-800 overflow-hidden flex-shrink-0 relative border border-zinc-200 dark:border-zinc-800"
+                  className="inline-block h-5 w-5 rounded-full ring-2 ring-[#081d29] bg-zinc-100 overflow-hidden flex-shrink-0 relative border border-zinc-200"
                   title={link.source.name}
                 >
-                  <span className="text-[8px] font-bold flex items-center justify-center h-full w-full">
-                    {link.source.name[0]}
+                  <span className="text-[8px] font-bold text-zinc-700 flex items-center justify-center h-full w-full">
+                    {link.source.name[0]?.toUpperCase()}
                   </span>
                 </div>
               ))}
               {product.affiliateLinks.length > 3 && (
-                <div className="inline-block h-5 w-5 rounded-full ring-2 ring-white dark:ring-zinc-950 bg-zinc-200 dark:bg-zinc-800 text-[8px] font-bold text-zinc-500 flex items-center justify-center">
+                <div className="inline-block h-5 w-5 rounded-full ring-2 ring-[#081d29] bg-zinc-200 text-[8px] font-bold text-zinc-600 flex items-center justify-center">
                   +{product.affiliateLinks.length - 3}
                 </div>
               )}
@@ -197,7 +200,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {/* CTA Buttons */}
           <div className="grid grid-cols-2 gap-2 mt-2">
             <Link href={`/products/${product.slug}`} className="w-full">
-              <Button variant="outline" size="sm" className="w-full text-xs font-semibold rounded-lg h-9 whitespace-nowrap">
+              <Button variant="outline" size="sm" className="w-full text-xs font-semibold rounded-xl h-10 whitespace-nowrap border-zinc-300 bg-zinc-50 text-zinc-900 hover:bg-zinc-100 hover:text-zinc-950">
                 Compare Prices
               </Button>
             </Link>
@@ -208,13 +211,13 @@ export function ProductCard({ product }: ProductCardProps) {
                 rel="noopener noreferrer"
                 className="w-full"
               >
-                <Button size="sm" className="w-full text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-[#03202c] rounded-lg h-9 flex items-center justify-center gap-1 shadow-sm whitespace-nowrap">
+                <Button size="sm" className="w-full text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-[#03202c] rounded-xl h-10 flex items-center justify-center gap-1 shadow-sm whitespace-nowrap">
                   Buy Now
                   <ExternalLink className="h-3 w-3" />
                 </Button>
               </a>
             ) : (
-              <Button size="sm" disabled className="w-full text-xs font-semibold rounded-lg h-9">
+              <Button size="sm" disabled className="w-full text-xs font-semibold rounded-xl h-10">
                 Out of Stock
               </Button>
             )}
