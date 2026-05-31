@@ -1,0 +1,31 @@
+import Link from "next/link";
+import { CSVUploader } from "@/components/admin/csv-uploader";
+import { ChevronRight, DatabaseBackup } from "lucide-react";
+
+export default function AdminImportPage() {
+  return (
+    <div className="space-y-6">
+      {/* Breadcrumbs */}
+      <nav className="flex items-center gap-1.5 text-xs text-zinc-400 dark:text-zinc-500 font-semibold">
+        <Link href="/admin" className="hover:text-indigo-650 transition-colors">Admin</Link>
+        <ChevronRight className="h-3 w-3" />
+        <span className="text-zinc-900 dark:text-zinc-300 font-bold">Bulk Import</span>
+      </nav>
+
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-150 dark:border-zinc-900 pb-4">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
+            <DatabaseBackup className="h-6 w-6 text-indigo-500" /> Bulk Product Import
+          </h1>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            Upload CSV/Excel spreadsheets to populate products, categories, brands, and affiliate links in bulk
+          </p>
+        </div>
+      </div>
+
+      {/* Bulk Import Form Component */}
+      <CSVUploader />
+    </div>
+  );
+}
